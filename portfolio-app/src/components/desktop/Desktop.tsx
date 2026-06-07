@@ -1,16 +1,19 @@
 "use client";
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import VistaLayout from './VistaLayout';
 import Taskbar from './Taskbar';
 import DesktopIcon from './DesktopIcon';
+import iconStyles from './DesktopIcon.module.css';
 import WindowFrame from './WindowFrame';
+import { XpIconFilterDefs } from './XpIcons';
 import { useWindow } from './WindowManager';
 
 import { APPS } from '../../constants';
 
 export default function Desktop() {
     const { windows, openWindow, activeWindowId } = useWindow();
+    const [selectedIcon, setSelectedIcon] = useState<string | null>(null);
 
     useEffect(() => {
         // Open Welcome Center on load if no windows open
@@ -34,14 +37,24 @@ export default function Desktop() {
     }, [openWindow]);
 
     return (
-        <VistaLayout>
+        <VistaLayout onBackgroundClick={() => setSelectedIcon(null)}>
+            {/* Shared SVG filter used for the XP icon selection tint */}
+            <XpIconFilterDefs />
+
             {/* Desktop Icons */}
-            <div style={{ display: 'flex', flexDirection: 'column', flexWrap: 'wrap', height: '100%', gap: '10px', alignContent: 'flex-start' }}>
+            <div
+                className={iconStyles.desktopGrid}
+                onMouseDown={(e) => {
+                    if (e.target === e.currentTarget) setSelectedIcon(null);
+                }}
+            >
                 {APPS.map(app => (
                     <DesktopIcon
                         key={app.id}
                         title={app.title}
                         icon={app.icon}
+                        selected={selectedIcon === app.id}
+                        onSelect={() => setSelectedIcon(app.id)}
                         onDoubleClick={() => openWindow(app.id, app.title, app.component, app.icon)}
                     />
                 ))}
