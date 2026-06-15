@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useWindow } from './WindowManager';
 import StartMenu from './StartMenu';
+import { XpFlag } from './XpIcons';
 import styles from './Taskbar.module.css';
 
 export default function Taskbar() {
@@ -27,9 +28,7 @@ export default function Taskbar() {
                     className={`${styles.startBtn} ${isStartMenuOpen ? styles.startBtnActive : ''}`}
                     onClick={toggleStartMenu}
                 >
-                    <div className={styles.orb}>
-                        <div className={styles.orbInner}></div>
-                    </div>
+                    <StartOrb className={styles.startOrb} />
                 </button>
 
                 <div className={styles.tasks}>

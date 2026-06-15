@@ -131,6 +131,9 @@
     cursor: pointer;
     border-radius: 4px;
     margin-bottom: 2px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
 }
 
 .rightPane li:hover {
@@ -146,9 +149,23 @@
 .rightPane .separator {
     background: linear-gradient(to right, rgba(255, 255, 255, 0.2), transparent);
 }
-.menuIcon {
+/* Left pane uses 24px art, the right pane 20px, matching the Luna menu */
+.menuIcon,
+.menuIconSm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.menuIcon>svg {
     width: 24px;
     height: 24px;
-    object-fit: contain;
-    filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+    filter: drop-shadow(1px 1px 1.5px rgba(0, 0, 0, 0.28));
+}
+
+.menuIconSm>svg {
+    width: 20px;
+    height: 20px;
+    filter: drop-shadow(1px 1px 1.5px rgba(0, 0, 0, 0.4));
 }

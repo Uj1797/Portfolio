@@ -518,6 +518,223 @@ export function XpMail({ size = 48, className, style }: XpIconProps) {
 }
 
 /* ------------------------------------------------------------------ *
+ * Printer
+ * ------------------------------------------------------------------ */
+export function XpPrinter({ size = 48, className, style }: XpIconProps) {
+    return (
+        <svg {...svgProps(size, className, style)}>
+            <defs>
+                <linearGradient id="prBody" x1="0.1" y1="0" x2="0.4" y2="1">
+                    <stop offset="0" stopColor="#fdfefe" />
+                    <stop offset="0.35" stopColor="#dbe3ea" />
+                    <stop offset="0.7" stopColor="#aab7c3" />
+                    <stop offset="1" stopColor="#7d8b98" />
+                </linearGradient>
+                <linearGradient id="prSlot" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor="#5a6773" />
+                    <stop offset="1" stopColor="#39434c" />
+                </linearGradient>
+            </defs>
+
+            {/* sheet feeding in */}
+            <rect x="13" y="5.4" width="22" height="14" rx="0.8" fill="#ffffff" stroke="#a8b2bb" strokeWidth="0.9" />
+            <g fill="#a9b4bf">
+                <rect x="15.6" y="8.2" width="16.8" height="1.2" rx="0.6" />
+                <rect x="15.6" y="11" width="16.8" height="1.2" rx="0.6" />
+                <rect x="15.6" y="13.8" width="11" height="1.2" rx="0.6" />
+            </g>
+
+            {/* chassis */}
+            <rect x="5" y="18.4" width="38" height="16.4" rx="2.6" fill="url(#prBody)" stroke="#69757f" strokeWidth="1" />
+            <rect x="6.6" y="20" width="34.8" height="13.2" rx="1.8" fill="none" stroke="#ffffff" strokeOpacity="0.55" strokeWidth="0.9" />
+            <rect x="12.4" y="21.2" width="23.2" height="2.6" rx="1.3" fill="url(#prSlot)" />
+            <circle cx="39" cy="30.4" r="1.3" fill="#6ee36e" stroke="#2e7d32" strokeWidth="0.6" />
+            <rect x="8.4" y="28.6" width="7" height="1.6" rx="0.8" fill="#93a0ac" />
+
+            {/* printed sheet */}
+            <path d="M12.4 30.6h23.2v9.4a1 1 0 0 1-1 1H13.4a1 1 0 0 1-1-1z" fill="#ffffff" stroke="#a8b2bb" strokeWidth="0.9" strokeLinejoin="round" />
+            <g fill="#b6c0c9">
+                <rect x="15.2" y="33.6" width="17.6" height="1.2" rx="0.6" />
+                <rect x="15.2" y="36.4" width="11.6" height="1.2" rx="0.6" />
+            </g>
+        </svg>
+    );
+}
+
+/* ------------------------------------------------------------------ *
+ * Run — a shell window with an execute arrow
+ * ------------------------------------------------------------------ */
+export function XpRun({ size = 48, className, style }: XpIconProps) {
+    return (
+        <svg {...svgProps(size, className, style)}>
+            <defs>
+                <linearGradient id="rnTitle" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stopColor="#5b9ee8" />
+                    <stop offset="0.5" stopColor="#2a6fc9" />
+                    <stop offset="1" stopColor="#12488f" />
+                </linearGradient>
+                <linearGradient id="rnArrow" x1="0.2" y1="0" x2="0.8" y2="1">
+                    <stop offset="0" stopColor="#a6e77f" />
+                    <stop offset="0.45" stopColor="#54b62e" />
+                    <stop offset="1" stopColor="#2b7c12" />
+                </linearGradient>
+            </defs>
+
+            {/* window */}
+            <rect x="4.6" y="9" width="38.8" height="27" rx="2.2" fill="#f3f6f9" stroke="#5f6d79" strokeWidth="1" />
+            <path d="M4.6 11.2a2.2 2.2 0 0 1 2.2-2.2h34.4a2.2 2.2 0 0 1 2.2 2.2v5.4H4.6z" fill="url(#rnTitle)" stroke="#12488f" strokeWidth="0.9" />
+            <path d="M6.4 10.4h35.2v2H6.4z" fill="#ffffff" opacity="0.3" />
+            <g fill="#8e9aa5">
+                <rect x="8" y="20" width="24" height="1.4" rx="0.7" />
+                <rect x="8" y="23.6" width="18" height="1.4" rx="0.7" />
+            </g>
+
+            {/* execute arrow */}
+            <path
+                d="M20.6 24.4h9.2v-5.2l11 9.4-11 9.4v-5.2h-9.2z"
+                fill="url(#rnArrow)"
+                stroke="#236b0e"
+                strokeWidth="1"
+                strokeLinejoin="round"
+            />
+            <path d="M22.4 26.2h8.8" stroke="#ffffff" strokeOpacity="0.6" strokeWidth="1.3" strokeLinecap="round" />
+        </svg>
+    );
+}
+
+/* ------------------------------------------------------------------ *
+ * The Windows XP flag — used on the Start button
+ * ------------------------------------------------------------------ */
+export function XpFlag({ size = 48, className, style }: XpIconProps) {
+    return (
+        <svg {...svgProps(size, className, style)}>
+            <defs>
+                <linearGradient id="flRed" x1="0" y1="0" x2="0.5" y2="1">
+                    <stop offset="0" stopColor="#ff8b52" />
+                    <stop offset="0.45" stopColor="#f65314" />
+                    <stop offset="1" stopColor="#c53506" />
+                </linearGradient>
+                <linearGradient id="flGreen" x1="0" y1="0" x2="0.5" y2="1">
+                    <stop offset="0" stopColor="#bde35c" />
+                    <stop offset="0.45" stopColor="#7cbb00" />
+                    <stop offset="1" stopColor="#548200" />
+                </linearGradient>
+                <linearGradient id="flBlue" x1="0" y1="0" x2="0.5" y2="1">
+                    <stop offset="0" stopColor="#7fd4ff" />
+                    <stop offset="0.45" stopColor="#00a1f1" />
+                    <stop offset="1" stopColor="#0071ab" />
+                </linearGradient>
+                <linearGradient id="flYellow" x1="0" y1="0" x2="0.5" y2="1">
+                    <stop offset="0" stopColor="#ffe07a" />
+                    <stop offset="0.45" stopColor="#ffbb00" />
+                    <stop offset="1" stopColor="#c98600" />
+                </linearGradient>
+            </defs>
+
+            {/* the flag flies up to the right, panes bowing with the wave */}
+            <g stroke="#ffffff" strokeOpacity="0.85" strokeWidth="0.9" strokeLinejoin="round">
+                <path d="M5.6 15.2c4.4-3.8 10.2-6 16.6-6.8v12.4c-6.4.8-12.2 3-16.6 6.8z" fill="url(#flRed)" />
+                <path d="M25 8.2c6.2-.6 12.4-.2 18 1.5v12.4c-5.6-1.7-11.8-2.1-18-1.5z" fill="url(#flGreen)" />
+                <path d="M5.6 29.4c4.4-3.8 10.2-6 16.6-6.8V35c-6.4.8-12.2 3-16.6 6.8z" fill="url(#flBlue)" />
+                <path d="M25 22.4c6.2-.6 12.4-.2 18 1.5v12.4c-5.6-1.7-11.8-2.1-18-1.5z" fill="url(#flYellow)" />
+            </g>
+
+            {/* sheen across the top half */}
+            <path
+                d="M5.6 15.2c4.4-3.8 10.2-6 16.6-6.8 6.2-.6 12.4-.2 18 1.5l3-.1c-6.4-2.6-13.6-3.4-21-2.6-6.4.8-12.2 3-16.6 6.8z"
+                fill="#ffffff"
+                opacity="0.3"
+            />
+        </svg>
+    );
+}
+
+/* ------------------------------------------------------------------ *
+ * Start orb — the glossy blue pearl with the four pane flag.
+ * The flag is an upright 2x2 grid of waving panes put through a shear
+ * so it leans the way the real logo does: right column drops, bottom
+ * row slides left.
+ * ------------------------------------------------------------------ */
+const ORB_PANES = [
+    { x: 0, y: 0, fill: 'url(#orbRed)', hi: '#ffd6c4' },
+    { x: 12.7, y: 0, fill: 'url(#orbGreen)', hi: '#e2f5c2' },
+    { x: 0, y: 11.1, fill: 'url(#orbBlue)', hi: '#c9ecfd' },
+    { x: 12.7, y: 11.1, fill: 'url(#orbYellow)', hi: '#fff0c0' },
+];
+
+/** One waving pane: top and bottom edges share the same S curve, so the
+ *  band keeps a constant thickness. */
+const PANE = 'M0 0.55C3.9-0.9 7.3 1.5 11.2 0.25V9.85C7.3 11.1 3.9 8.7 0 10.15Z';
+const PANE_HI = 'M0.85 1.4C4.1 0.25 7.2 2.25 10.35 1.2V4.5C7.2 5.5 4.1 3.5 0.85 4.65Z';
+
+export function StartOrb({ size = 48, className, style }: XpIconProps) {
+    return (
+        <svg {...svgProps(size, className, style)}>
+            <defs>
+                <linearGradient id="orbFace" x1="0.35" y1="0" x2="0.6" y2="1">
+                    <stop offset="0" stopColor="#4a6d90" />
+                    <stop offset="0.22" stopColor="#2b5480" />
+                    <stop offset="0.5" stopColor="#1b4e85" />
+                    <stop offset="0.72" stopColor="#1c78b8" />
+                    <stop offset="0.9" stopColor="#33a8e4" />
+                    <stop offset="1" stopColor="#8ddcfb" />
+                </linearGradient>
+                <linearGradient id="orbRim" x1="0.3" y1="0" x2="0.6" y2="1">
+                    <stop offset="0" stopColor="#16324e" />
+                    <stop offset="0.55" stopColor="#12395f" />
+                    <stop offset="1" stopColor="#5cb4e4" />
+                </linearGradient>
+                <radialGradient id="orbGlow" cx="0.5" cy="0.5" r="0.5">
+                    <stop offset="0" stopColor="#bfeaff" stopOpacity="0.75" />
+                    <stop offset="1" stopColor="#bfeaff" stopOpacity="0" />
+                </radialGradient>
+                <linearGradient id="orbRed" x1="0" y1="0" x2="0.4" y2="1">
+                    <stop offset="0" stopColor="#ff8a5c" />
+                    <stop offset="0.35" stopColor="#f0522a" />
+                    <stop offset="1" stopColor="#c92a09" />
+                </linearGradient>
+                <linearGradient id="orbGreen" x1="0" y1="0" x2="0.4" y2="1">
+                    <stop offset="0" stopColor="#b6e274" />
+                    <stop offset="0.35" stopColor="#7cc03f" />
+                    <stop offset="1" stopColor="#4a8c17" />
+                </linearGradient>
+                <linearGradient id="orbBlue" x1="0" y1="0" x2="0.4" y2="1">
+                    <stop offset="0" stopColor="#8ad6f7" />
+                    <stop offset="0.35" stopColor="#31a4e1" />
+                    <stop offset="1" stopColor="#0a6cb4" />
+                </linearGradient>
+                <linearGradient id="orbYellow" x1="0" y1="0" x2="0.4" y2="1">
+                    <stop offset="0" stopColor="#ffe085" />
+                    <stop offset="0.35" stopColor="#ffc123" />
+                    <stop offset="1" stopColor="#dd8800" />
+                </linearGradient>
+            </defs>
+
+            {/* pearl */}
+            <circle cx="24" cy="24" r="23.4" fill="url(#orbRim)" />
+            <circle cx="24" cy="24" r="22.1" fill="url(#orbFace)" />
+            <ellipse cx="24" cy="40.5" rx="14.5" ry="7" fill="url(#orbGlow)" />
+            <ellipse cx="24" cy="9.4" rx="14" ry="5.2" fill="#ffffff" opacity="0.13" />
+            <circle cx="24" cy="24" r="21.7" fill="none" stroke="#ffffff" strokeOpacity="0.22" strokeWidth="0.8" />
+
+            {/* flag */}
+            <g transform="translate(11 12.6) scale(0.887) translate(5.38 0) matrix(1 0.2 -0.26 1 0 0)">
+                {/* the pane edges read as thickness against the pearl */}
+                {ORB_PANES.map((p, i) => (
+                    <path key={`s${i}`} d={PANE} transform={`translate(${p.x + 0.5} ${p.y + 0.7})`} fill="#0a2542" opacity="0.42" />
+                ))}
+                {ORB_PANES.map((p, i) => (
+                    <g key={i} transform={`translate(${p.x} ${p.y})`}>
+                        <path d={PANE} fill={p.fill} stroke={p.fill} strokeWidth="1.2" strokeLinejoin="round" />
+                        <path d={PANE_HI} fill={p.hi} opacity="0.5" />
+                    </g>
+                ))}
+            </g>
+        </svg>
+    );
+}
+
+/* ------------------------------------------------------------------ *
  * Internet Explorer style globe — used for the intro / welcome app
  * ------------------------------------------------------------------ */
 export function XpGlobe({ size = 48, className, style }: XpIconProps) {

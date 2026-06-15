@@ -1,41 +1,27 @@
 import React from 'react';
 import { useWindow } from './WindowManager';
 import styles from './StartMenu.module.css';
-import {
-    FaRocket, FaUserAstronaut, FaCodeBranch, FaBrain,
-    FaCompass, FaGraduationCap, FaAward, FaPaperPlane
-} from 'react-icons/fa';
+import { APPS } from '../../constants';
+import { XpFolder, XpGears, XpPrinter, XpRun } from './XpIcons';
+
+/** Pull an app's icon from the shared registry so the menu never drifts
+ *  from what is on the desktop and in the taskbar. */
+const appIcon = (id: string) => APPS.find(a => a.id === id)?.icon ?? null;
+
+const PROGRAMS = [
+    { id: 'projects', title: 'Project Explorer', label: 'Projects' },
+    { id: 'about', title: 'About Me', label: 'About Me' },
+    { id: 'experience', title: 'Professional Experience', label: 'Experience' },
+    { id: 'skills', title: 'System Performance', label: 'Skills' },
+    { id: 'contact', title: 'Contact Support', label: 'Contact' },
+];
 
 export default function StartMenu() {
-    const { openWindow, toggleStartMenu } = useWindow();
+    const { toggleStartMenu } = useWindow();
 
     const handleLaunch = (id: string, title: string) => {
-        // We will map these IDs to actual components in page.tsx later
-        // For now we just open a placeholder or a window with that ID
-        // We might need a registry of components, or pass a component?
-        // In WindowManager, openWindow takes a ReactNode.
-        // Ideally page.tsx handles the launching logic or we import components here.
-        // For separation of concerns, StartMenu should emit an event or call a function that knows about components.
-        // But since this is a small app, we can import components here if we convert them to export properly.
-        // HOWEVER, to avoid circular deps or complexity, let's assume openWindow can accept a component instance we create here
-        // OR we pass a "launcher" function to StartMenu.
-
-        // For now, let's keep it simple: We'll use a custom event or just assume the parent handles it?
-        // Actually, simpler: StartMenu will just be UI, but it needs to open specific apps.
-        // I'll make a helper to get component by ID in page.tsx and pass it down?
-        // No, I'll direct import the components here. It's fine.
-
-        // BUT, the components (Projects, About) are in ../../components/.
+        // Desktop listens for this and resolves the id against APPS.
         toggleStartMenu();
-        // We will emit a custom event to request opening an app, handled by page.tsx? 
-        // OR more simply, we use a global registry.
-        // Let's implement a simple registry in a separate file or just map here.
-
-        // Actually, I can't import Projects/About yet efficiently without refactoring active page.tsx content.
-        // I'll leave the actual component launching logic for the integration step.
-        // For now, I'll just emit an event on window object? No that's hacky.
-        // I'll dispatch a custom event "launch-app".
-
         window.dispatchEvent(new CustomEvent('launch-app', { detail: { id, title } }));
     };
 
@@ -48,21 +34,11 @@ export default function StartMenu() {
                 </div>
                 <div className={styles.separator} />
                 <ul className={styles.programsList}>
-                    <li onClick={() => handleLaunch('projects', 'Project Explorer')}>
-                        <FaCodeBranch className={styles.menuIcon} style={{ color: '#00D4FF' }} /> Projects
-                    </li>
-                    <li onClick={() => handleLaunch('about', 'About Me')}>
-                        <FaUserAstronaut className={styles.menuIcon} style={{ color: '#A855F7' }} /> About Me
-                    </li>
-                    <li onClick={() => handleLaunch('experience', 'Professional Experience')}>
-                        <FaCompass className={styles.menuIcon} style={{ color: '#FBCC05' }} /> Experience
-                    </li>
-                    <li onClick={() => handleLaunch('skills', 'System Performance')}>
-                        <FaBrain className={styles.menuIcon} style={{ color: '#00FF88' }} /> Skills
-                    </li>
-                    <li onClick={() => handleLaunch('contact', 'Contact Support')}>
-                        <FaPaperPlane className={styles.menuIcon} style={{ color: '#60A5FA' }} /> Contact
-                    </li>
+                    {PROGRAMS.map(item => (
+                        <li key={item.id} onClick={() => handleLaunch(item.id, item.title)}>
+                            <span className={styles.menuIcon}>{appIcon(item.id)}</span> {item.label}
+                        </li>
+                    ))}
                 </ul>
                 <div className={styles.searchBox}>
                     <input type="text" placeholder="Start Search" />
@@ -71,14 +47,26 @@ export default function StartMenu() {
             </div>
             <div className={styles.rightPane}>
                 <ul>
-                    <li onClick={() => handleLaunch('about', 'My Documents')}>My Documents (About)</li>
-                    <li onClick={() => handleLaunch('projects', 'Recent Projects')}>Recent Projects</li>
-                    <li onClick={() => handleLaunch('certificates', 'Certificates')}>Certificates</li>
+                    <li onClick={() => handleLaunch('about', 'My Documents')}>
+                        <span className={styles.menuIconSm}><XpFolder /></span> My Documents (About)
+                    </li>
+                    <li onClick={() => handleLaunch('projects', 'Recent Projects')}>
+                        <span className={styles.menuIconSm}><XpFolder /></span> Recent Projects
+                    </li>
+                    <li onClick={() => handleLaunch('certificates', 'Certificates')}>
+                        <span className={styles.menuIconSm}>{appIcon('certificates')}</span> Certificates
+                    </li>
                     <div className={styles.separator} />
-                    <li>Control Panel</li>
-                    <li>Printers</li>
+                    <li>
+                        <span className={styles.menuIconSm}><XpGears /></span> Control Panel
+                    </li>
+                    <li>
+                        <span className={styles.menuIconSm}><XpPrinter /></span> Printers
+                    </li>
                     <div className={styles.separator} />
-                    <li>Run...</li>
+                    <li>
+                        <span className={styles.menuIconSm}><XpRun /></span> Run...
+                    </li>
                 </ul>
             </div>
         </div>
