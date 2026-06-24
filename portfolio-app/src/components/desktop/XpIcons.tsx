@@ -657,9 +657,9 @@ export function XpFlag({ size = 48, className, style }: XpIconProps) {
  * ------------------------------------------------------------------ */
 const ORB_PANES = [
     { x: 0, y: 0, fill: 'url(#orbRed)', hi: '#ffd6c4' },
-    { x: 12.7, y: 0, fill: 'url(#orbGreen)', hi: '#e2f5c2' },
-    { x: 0, y: 11.1, fill: 'url(#orbBlue)', hi: '#c9ecfd' },
-    { x: 12.7, y: 11.1, fill: 'url(#orbYellow)', hi: '#fff0c0' },
+    { x: 13.2, y: 0, fill: 'url(#orbGreen)', hi: '#e2f5c2' },
+    { x: 0, y: 11.6, fill: 'url(#orbBlue)', hi: '#c9ecfd' },
+    { x: 13.2, y: 11.6, fill: 'url(#orbYellow)', hi: '#fff0c0' },
 ];
 
 /** One waving pane: top and bottom edges share the same S curve, so the
@@ -672,12 +672,12 @@ export function StartOrb({ size = 48, className, style }: XpIconProps) {
         <svg {...svgProps(size, className, style)}>
             <defs>
                 <linearGradient id="orbFace" x1="0.35" y1="0" x2="0.6" y2="1">
-                    <stop offset="0" stopColor="#4a6d90" />
-                    <stop offset="0.22" stopColor="#2b5480" />
-                    <stop offset="0.5" stopColor="#1b4e85" />
-                    <stop offset="0.72" stopColor="#1c78b8" />
-                    <stop offset="0.9" stopColor="#33a8e4" />
-                    <stop offset="1" stopColor="#8ddcfb" />
+                    <stop offset="0" stopColor="#2e4d68" />
+                    <stop offset="0.18" stopColor="#22456c" />
+                    <stop offset="0.46" stopColor="#1a4d84" />
+                    <stop offset="0.68" stopColor="#1f74b4" />
+                    <stop offset="0.86" stopColor="#35a9e5" />
+                    <stop offset="1" stopColor="#93e0fc" />
                 </linearGradient>
                 <linearGradient id="orbRim" x1="0.3" y1="0" x2="0.6" y2="1">
                     <stop offset="0" stopColor="#16324e" />
@@ -718,7 +718,7 @@ export function StartOrb({ size = 48, className, style }: XpIconProps) {
             <circle cx="24" cy="24" r="21.7" fill="none" stroke="#ffffff" strokeOpacity="0.22" strokeWidth="0.8" />
 
             {/* flag */}
-            <g transform="translate(11 12.6) scale(0.887) translate(5.38 0) matrix(1 0.2 -0.26 1 0 0)">
+            <g transform="translate(14.56 10.96) matrix(1 0.2 -0.26 1 0 0)">
                 {/* the pane edges read as thickness against the pearl */}
                 {ORB_PANES.map((p, i) => (
                     <path key={`s${i}`} d={PANE} transform={`translate(${p.x + 0.5} ${p.y + 0.7})`} fill="#0a2542" opacity="0.42" />
@@ -726,7 +726,7 @@ export function StartOrb({ size = 48, className, style }: XpIconProps) {
                 {ORB_PANES.map((p, i) => (
                     <g key={i} transform={`translate(${p.x} ${p.y})`}>
                         <path d={PANE} fill={p.fill} stroke={p.fill} strokeWidth="1.2" strokeLinejoin="round" />
-                        <path d={PANE_HI} fill={p.hi} opacity="0.5" />
+                        <path d={PANE_HI} fill={p.hi} opacity="0.55" />
                     </g>
                 ))}
             </g>

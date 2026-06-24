@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useWindow } from './WindowManager';
 import StartMenu from './StartMenu';
-import { XpFlag } from './XpIcons';
+import { StartOrb } from './XpIcons';
 import styles from './Taskbar.module.css';
 
 export default function Taskbar() {
