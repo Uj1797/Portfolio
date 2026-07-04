@@ -1,5 +1,10 @@
 .window {
     position: absolute;
+    /* Anchor to the desktop origin. Without this the window falls back to its
+       static position, which sits below the full height icon grid and pushes
+       it off screen. Framer Motion applies x/y as a transform on top. */
+    top: 0;
+    left: 0;
     background: rgba(255, 255, 255, 0.1);
     backdrop-filter: blur(25px) saturate(180%);
     -webkit-backdrop-filter: blur(25px) saturate(180%);

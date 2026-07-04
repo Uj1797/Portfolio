@@ -110,12 +110,12 @@ export const education = {
   degree: "Masters of Computer Application",
   institution: "Kalinga Institute of Industrial Technology",
   period: "07/2023 – 07/2025",
-  cgpa: "8.92",
+  cgpa: "9.2",
   location: "Bhubaneswar, India",
 };
 
 export const skills = {
-  techStack: ["React", "Next.js", "Frappe Framework", "TailwindCSS", "PostgreSQL"],
+  techStack: ["React", "Next.js","Vue.js","Flutter", "Frappe Framework", "TailwindCSS", "PostgreSQL"],
   dataScience: ["Jupyter", "Data Wrangling", "Data Visualization", "Power BI", "Apache Superset", "Data Preprocessing", "EDA", "Data Extraction", "ETL", "Pandas", "Sklearn"],
   databases: ["SQL", "CRUD Operations", "Subqueries", "Stored Procedure", "User Defined Function", "Indexing", "Performance Testing", "Query Optimization"],
   genAI: ["Langchain", "Llama 3", "Streamlit", "GrokAPI", "OpenAI API"],
@@ -132,6 +132,7 @@ export const certificates = [
   { name: "Microsoft Career Essentials in Generative AI", issuer: "Microsoft", color: "#00a4ef" },
   { name: "Tata Group: Data Visualization Job Sim Certification", issuer: "Tata", color: "#486aaf" },
   { name: "Google Cybersecurity Professional Certification", issuer: "Google", color: "#4285f4" },
+  {name: "Accenture Skills to Succeed: Training Completion Certificate", issuer: "Accenture", color: "#00a4ef" },
 ];
 
 // Skill categories for constellation visualization
@@ -156,7 +157,6 @@ export const skillCategories = [
     skills: [
       { name: "Python", icon: "SiPython" },
       { name: "FastAPI", icon: "SiFastapi" },
-      { name: "Node.js", icon: "SiNodedotjs" },
       { name: "Frappe", icon: "SiPython" },
     ],
   },
