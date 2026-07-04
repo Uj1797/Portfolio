@@ -80,47 +80,148 @@
     overflow: hidden;
 }
 
+/* ------------------------------------------------------------------ *
+ * Navigation pane — Windows Explorer tree view
+ * ------------------------------------------------------------------ */
 .sidebar {
-    width: 180px;
-    background: #1a1a1a;
-    border-right: 1px solid #333;
-    padding: 15px 10px;
+    flex-shrink: 0;
+    background: #1e1e1e;
+    padding: 4px 0 8px;
     overflow-y: auto;
+    overflow-x: hidden;
+    user-select: none;
 }
 
-.sidebarSection {
-    margin-bottom: 20px;
+/* Explorer's nav pane keeps a thin, low contrast scrollbar. */
+.sidebar::-webkit-scrollbar {
+    width: 10px;
 }
 
-.sidebarSection h3 {
-    font-size: 11px;
-    font-weight: bold;
-    color: #888;
-    text-transform: uppercase;
-    margin-bottom: 8px;
-    padding-left: 8px;
+.sidebar::-webkit-scrollbar-thumb {
+    background: #4a4a4a;
+    border: 3px solid #1e1e1e;
+    border-radius: 5px;
 }
 
-.sidebarSection ul {
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #5f5f5f;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.navTree,
+.navGroup {
     list-style: none;
+    margin: 0;
     padding: 0;
 }
 
-.sidebarSection li {
-    font-size: 12px;
-    padding: 6px 8px;
-    cursor: pointer;
-    border-radius: 3px;
+.navRow {
+    position: relative;
     display: flex;
     align-items: center;
-    gap: 10px;
-    transition: all 0.2s;
-    color: #ccc;
+    gap: 6px;
+    height: 30px;
+    margin: 1px 4px;
+    padding-right: 8px;
+    border-radius: 4px;
+    font-size: 12px;
+    color: #e4e4e4;
+    white-space: nowrap;
+    cursor: default;
+    outline: none;
 }
 
-.sidebarSection li:hover {
-    background: rgba(255, 255, 255, 0.1);
+.navRow:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.navRow:active {
+    background: rgba(255, 255, 255, 0.09);
+}
+
+.navRow:focus-visible {
+    box-shadow: 0 0 0 1px #60cdff inset;
+}
+
+.navRowSelected,
+.navRowSelected:hover {
+    background: rgba(255, 255, 255, 0.09);
+}
+
+/* Win11 marks the current place with a rounded accent bar on the left edge. */
+.navRowSelected::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 3px;
+    height: 16px;
+    border-radius: 2px;
+    background: #60cdff;
+}
+
+/* Places like Network are labels only until you click into them. */
+.navRowStatic .navLabel {
+    color: #cfcfcf;
+}
+
+.expander {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #9a9a9a;
+    border-radius: 3px;
+}
+
+.expander:hover {
     color: #fff;
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.chevron {
+    width: 11px;
+    height: 11px;
+    transition: transform 0.12s ease-out;
+}
+
+.chevronOpen {
+    transform: rotate(90deg);
+}
+
+.navIcon {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.navLabel {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Draggable divider between the nav pane and the file list. */
+.splitter {
+    flex-shrink: 0;
+    width: 5px;
+    margin-left: -2px;
+    background: transparent;
+    border-left: 1px solid #333;
+    cursor: col-resize;
+    z-index: 1;
+}
+
+.splitter:hover {
+    border-left-color: #60cdff;
 }
 
 .contentBody {
@@ -148,7 +249,7 @@
 }
 
 .sideIcon {
-    width: 14px;
-    height: 14px;
+    width: 16px;
+    height: 16px;
     flex-shrink: 0;
 }
