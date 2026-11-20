@@ -41,7 +41,7 @@ A modern, high-performance portfolio application built with Next.js, featuring a
 ## 👨‍💻 Author
 
 **Ujjwal Sharma**
-*Data Engineer | Full Stack Developer*
+*Business & Project Lead | Health-Tech & Pharmaceutical Trade*
 
 -   **GitHub**: [@Uj1797](https://github.com/Uj1797)
 -   **LinkedIn**: [Ujjwal Sharma](https://www.linkedin.com/in/ujjwal-sharma-77bb43306)

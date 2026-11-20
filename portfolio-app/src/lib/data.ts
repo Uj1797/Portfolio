@@ -1,11 +1,12 @@
 export const personalInfo = {
   name: "Ujjwal Sharma",
-  title: "Data Engineer | Full Stack Developer",
-  tagline: "Transforming data into insights, and ideas into scalable solutions",
+  title: "Business & Project Lead | Health-Tech & Pharmaceutical Trade",
+  tagline:
+    "Helping pharma companies, diagnostics networks and healthcare providers across India, Africa and Europe bring their operations onto digital platforms",
   email: "epitome_courtly.0i@icloud.com",
   linkedin: "https://www.linkedin.com/in/ujjwal-sharma-77bb43306",
   github: "https://github.com/Uj1797",
-  location: "New Delhi, India",
+  location: "Gurugram, India",
 };
 
 export const experiences = [
