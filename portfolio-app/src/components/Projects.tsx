@@ -7,27 +7,14 @@ import { experiences } from "@/lib/data";
 import styles from "./Projects.module.css";
 
 // Extract projects from experiences
-const projects = experiences.flatMap((exp) => {
-    if (exp.projects) {
-        return exp.projects.map((project) => ({
-            ...project,
-            company: exp.company,
-            role: exp.role,
-            technologies: exp.technologies,
-        }));
-    }
-    if (exp.project) {
-        return [{
-            name: exp.project,
-            client: exp.client || "",
-            highlights: exp.highlights || [],
-            company: exp.company,
-            role: exp.role,
-            technologies: exp.technologies,
-        }];
-    }
-    return [];
-});
+const projects = experiences.flatMap((exp) =>
+    (exp.projects ?? []).map((project) => ({
+        ...project,
+        company: exp.company,
+        role: exp.role,
+        technologies: project.technologies ?? exp.technologies,
+    }))
+);
 
 export default function Projects() {
     const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
@@ -44,8 +31,8 @@ export default function Projects() {
                 >
                     <h2 className="section-title">Projects</h2>
                     <p className="section-subtitle">
-                        Real-world solutions I&apos;ve built for clients across healthcare,
-                        fintech, and enterprise domains
+                        Platforms I&apos;ve led and delivered for clients across pharmaceutical
+                        trade, R&amp;D, diagnostics, healthcare and tax compliance
                     </p>
                 </motion.div>
 
@@ -87,6 +74,9 @@ export default function Projects() {
                                         exit={{ height: 0, opacity: 0 }}
                                         transition={{ duration: 0.3 }}
                                     >
+                                        {project.summary && (
+                                            <p className={styles.summary}>{project.summary}</p>
+                                        )}
                                         <ul className={styles.highlights}>
                                             {project.highlights.slice(0, 4).map((highlight, hIdx) => (
                                                 <li key={hIdx}>{highlight}</li>

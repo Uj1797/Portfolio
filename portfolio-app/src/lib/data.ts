@@ -1,3 +1,25 @@
+export type Project = {
+  name: string;
+  client: string;
+  /** One-line description of what the platform is, shown above the highlights. */
+  summary?: string;
+  highlights: string[];
+  /** Tags for this project; falls back to the parent experience's technologies. */
+  technologies?: string[];
+};
+
+export type Experience = {
+  id: number;
+  company: string;
+  role: string;
+  period: string;
+  location: string;
+  type: "current" | "past";
+  highlights?: string[];
+  projects?: Project[];
+  technologies: string[];
+};
+
 export const personalInfo = {
   name: "Ujjwal Sharma",
   title: "Business & Project Lead | Health-Tech & Pharmaceutical Trade",
@@ -9,26 +31,43 @@ export const personalInfo = {
   location: "Gurugram, India",
 };
 
-export const experiences = [
+export const experiences: Experience[] = [
   {
     id: 1,
     company: "BytePanda Technologies",
-    role: "Software Development Engineer | Full Stack",
+    role: "Project Lead, MRX Neo (Democratic Republic of Congo) · Software Development Engineer, Full Stack",
     period: "03/2025 – Present",
     location: "Gurugram",
     type: "current",
-    project: "Pharmaceutical Research Platform",
-    client: "Bliss GVS Pharma Limited",
-    highlights: [
-      "Delivered production ready solutions using Frappe + React, leading end to end development of research platform",
-      "Designed intuitive UI/UX workflows and user journeys tailored to pharmaceutical research operations",
-      "Built and structured scalable DocTypes, data models, and linked workflows to support complex research tracking",
-      "Engineered backend logic with server scripts, API endpoints, validations, and role based permissions",
-      "Developed clean, modular React components with smooth API integration and reusable architecture",
-      "Created detailed analytics dashboards, reports, and data views for research visibility",
-      "Managed continuous improvements debugging, performance tuning, and deployment",
+    projects: [
+      {
+        name: "MRX Neo: Pharmaceutical Trade Platform",
+        client: "Democratic Republic of Congo engagement",
+        summary:
+          "Medical rep & pharmaceutical trade management platform (web & mobile), live across African and European markets",
+        highlights: [
+          "Lead the Democratic Republic of Congo engagement as the primary point of contact for client CEOs and senior leadership",
+          "Run requirement discovery with high-stakes clients, turning field-force, distribution and trade objectives into clear, prioritised specifications for the delivery team",
+          "Translate between business and engineering: align scope, timelines and trade-offs with leadership, and hold delivery accountable to commercial outcomes",
+          "Adapt the platform to local pharmaceutical trade practices and medical-representative workflows in the Congolese market",
+          "Manage client expectations, status reporting and escalations across the project lifecycle",
+        ],
+        technologies: ["Stakeholder Management", "Requirement Discovery", "Pharma Trade", "International Rollout"],
+      },
+      {
+        name: "Pharmaceutical Research Platform",
+        client: "Bliss GVS Pharma Limited",
+        highlights: [
+          "Led end-to-end delivery of a production research platform, from requirement gathering with client stakeholders to rollout",
+          "Mapped pharmaceutical R&D operations (experiment tracking, sample management, approvals) into user journeys and data models",
+          "Delivered analytics dashboards and reports giving leadership visibility into experiments, samples and research progress",
+          "Implemented role-based permissions and validations for secure handling of sensitive research data",
+          "Ran continuous improvement cycles with the client to refine features, performance and deployment",
+        ],
+        technologies: ["React", "Frappe", "Python", "PostgreSQL", "REST API"],
+      },
     ],
-    technologies: ["React", "Frappe", "Python", "PostgreSQL", "REST API"],
+    technologies: ["Stakeholder Management", "Requirement Discovery", "React", "Frappe", "Python", "PostgreSQL"],
   },
   {
     id: 2,
