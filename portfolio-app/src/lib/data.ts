@@ -71,86 +71,63 @@ export const experiences: Experience[] = [
   },
   {
     id: 2,
-    company: "Nirjai Technologies & SourceEase",
+    company: "Nirjai Technologies",
     role: "Data Engineer",
     period: "04/2024 – 03/2025",
     location: "New Delhi",
     type: "past",
     projects: [
       {
-        name: "Functional Modifications and Backend Optimization",
-        client: "Mankind Pharma's Pathkind Labs",
+        name: "Diagnostics Platform Operations",
+        client: "Pathkind Labs (Mankind Pharma)",
         highlights: [
-          "Managed the Pathkind Labs database ensuring high availability and stable operations",
-          "Delivered 38 Change Requests in a quarter, consistently meeting timelines and quality standards",
-          "Reduced key procedure execution times from 25-30 seconds to under 2 seconds through targeted tuning",
-          "Conducted performance testing with JMeter and used Python for SQL parsing and insight generation",
-          "Resolved critical production issues through RCA and eliminated major deadlocks",
+          "Owned database operations for Mankind Pharma's Pathkind Labs diagnostics network, ensuring high availability and stable operations",
+          "Delivered 38 change requests in a single quarter on schedule, with regular client reporting and walkthroughs",
+          "Cut key procedure execution times from 25–30 seconds to under 2 seconds through targeted performance tuning",
+          "Led root-cause analysis on critical production incidents and eliminated major deadlocks, strengthening system stability",
+          "Validated performance with JMeter load testing and Python-based SQL analysis",
         ],
       },
       {
-        name: "Healthtech Platform",
+        name: "Health-Tech Platform",
         client: "HDU Healthcare",
         highlights: [
-          "Collaborated with clients to translate business requirements into a comprehensive data model",
-          "Designed and implemented scalable database architecture for efficient data management",
-          "Developed and optimized PostgreSQL stored procedures and functions for business needs",
-          "Wrote Python scripts to integrate databases with existing data sources",
+          "Translated client business requirements into a scalable data architecture for a healthcare platform",
+          "Built PostgreSQL procedures and Python integrations connecting the platform to existing data sources",
         ],
       },
       {
         name: "Tax Consultancy Platform",
         client: "Tax Helpline",
         highlights: [
-          "Defined database schema for income tax return filing, tax consultancy and inquiries",
-          "Implemented business logic to align with all compliance criteria for Indian tax filing stages",
-          "Ensured proper API integration with database tables and queries for accurate data retrieval",
-        ],
-      },
-      {
-        name: "Babysitter Mobile Application",
-        client: "MaPa aur Hum",
-        highlights: [
-          "Developed and optimized backend logic within the database to support mobile application functionality",
-          "Designed and implemented database functions and views to efficiently fetch and access various KPIs",
-          "Contributed to the creation of in app dashboards by providing structured data and performance insights",
-        ],
-      },
-      {
-        name: "Sourcing within Tech Domain",
-        client: "SourceEase | UrJobMart",
-        highlights: [
-          "Oversaw end-to-end database administration, including query design, optimization, and maintenance",
-          "Designed and delivered real-time dashboards that provided actionable business insights",
-          "Conducted technical assessment calls, evaluating candidates' skills and matching talent",
-          "Built dynamic dashboards in Apache Superset to deliver insights and track organizational metrics",
+          "Designed the data model for income-tax filing, consultancy and inquiries, embedding compliance rules for each stage of Indian tax filing",
+          "Built KPI reporting procedures and API-to-database integration to support business decisions",
         ],
       },
     ],
-    technologies: ["PostgreSQL", "Python", "Apache Superset", "JMeter", "SQL"],
+    technologies: ["PostgreSQL", "PL/pgSQL", "Python", "JMeter", "SQL"],
   },
   {
     id: 3,
     company: "KEETUP & Co.",
-    role: "Data Science Intern & Business Analyst",
+    role: "Business Analyst & Data Science Intern",
     period: "10/2023 – 03/2024",
     location: "Gurugram",
     type: "past",
     highlights: [
-      "Managed database operations, optimized SQL queries to extract insights from production data",
-      "Led data preprocessing and EDA, contributing to a machine learning model that optimized production costs, achieving a 5.81% reduction",
-      "Worked with spreadsheets, leveraging Macros, Pivot Tables, and MIS techniques for data visualization",
-      "Assisted in stakeholder reporting, client negotiations, and marketing strategies, driving an 18.74% revenue increase by Q1 2024",
+      "Supported stakeholder reporting, client negotiations and marketing strategy, contributing to an 18.74% revenue increase by Q1 2024",
+      "Led data preprocessing and analysis for a machine learning model that reduced production costs by 5.81%",
+      "Built MIS reporting with Excel macros and pivot tables; optimised SQL queries to extract insights from production data",
     ],
     technologies: ["SQL", "Python", "Excel", "Power BI", "Machine Learning"],
   },
 ];
 
 export const education = {
-  degree: "Masters of Computer Application",
-  institution: "Kalinga Institute of Industrial Technology",
+  degree: "Master of Computer Applications (MCA)",
+  institution: "Kalinga Institute of Industrial Technology (KIIT)",
   period: "07/2023 – 07/2025",
-  cgpa: "9.2",
+  cgpa: "8.92",
   location: "Bhubaneswar, India",
 };
 
@@ -163,16 +140,15 @@ export const skills = {
 };
 
 export const certificates = [
-  { name: "IBM Data Science Professional Certification", issuer: "IBM", color: "#0066ff" },
+  { name: "IBM Data Science Professional Certificate", issuer: "IBM", color: "#0066ff" },
   { name: "IBM Applied Data Science Specialization", issuer: "IBM", color: "#0066ff" },
-  { name: "Microsoft Power BI Analyst Certifications", issuer: "Microsoft", color: "#00a4ef" },
-  { name: "Macquarie University Excel Skills for Business: Essentials", issuer: "Macquarie", color: "#6b21a8" },
-  { name: "Meta Front End Developer Professional Certification", issuer: "Meta", color: "#0668e1" },
+  { name: "Microsoft Power BI Data Analyst", issuer: "Microsoft", color: "#00a4ef" },
+  { name: "Meta Front-End Developer Professional Certificate", issuer: "Meta", color: "#0668e1" },
   { name: "Amazon AWS Fundamentals Specialization", issuer: "Amazon", color: "#ff9900" },
+  { name: "Google Cybersecurity Professional Certificate", issuer: "Google", color: "#4285f4" },
   { name: "Microsoft Career Essentials in Generative AI", issuer: "Microsoft", color: "#00a4ef" },
-  { name: "Tata Group: Data Visualization Job Sim Certification", issuer: "Tata", color: "#486aaf" },
-  { name: "Google Cybersecurity Professional Certification", issuer: "Google", color: "#4285f4" },
-  {name: "Accenture Skills to Succeed: Training Completion Certificate", issuer: "Accenture", color: "#00a4ef" },
+  { name: "Macquarie University Excel Skills for Business: Essentials", issuer: "Macquarie", color: "#6b21a8" },
+  { name: "Tata Group Data Visualisation Job Simulation", issuer: "Tata", color: "#486aaf" },
 ];
 
 // Skill categories for constellation visualization
