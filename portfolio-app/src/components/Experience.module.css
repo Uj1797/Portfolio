@@ -113,6 +113,31 @@
     color: var(--accent-secondary);
 }
 
+.project + .project {
+    margin-top: 1.75rem;
+}
+
+.projectName {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.projectClient {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--accent-primary);
+    margin: 0.2rem 0 0.75rem;
+}
+
+.projectSummary {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+}
+
 .techStack {
     display: flex;
     flex-wrap: wrap;

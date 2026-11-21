@@ -58,11 +58,27 @@ export default function Experience() {
                                         initial={{ height: 0, opacity: 0 }}
                                         animate={{ height: "auto", opacity: 1 }}
                                     >
-                                        <ul className={styles.highlights}>
-                                            {exp.highlights?.map((h, i) => (
-                                                <li key={i}>{h}</li>
-                                            ))}
-                                        </ul>
+                                        {exp.highlights && (
+                                            <ul className={styles.highlights}>
+                                                {exp.highlights.map((h, i) => (
+                                                    <li key={i}>{h}</li>
+                                                ))}
+                                            </ul>
+                                        )}
+                                        {exp.projects?.map((project) => (
+                                            <div key={project.name} className={styles.project}>
+                                                <h5 className={styles.projectName}>{project.name}</h5>
+                                                <span className={styles.projectClient}>{project.client}</span>
+                                                {project.summary && (
+                                                    <p className={styles.projectSummary}>{project.summary}</p>
+                                                )}
+                                                <ul className={styles.highlights}>
+                                                    {project.highlights.map((h, i) => (
+                                                        <li key={i}>{h}</li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        ))}
                                         <div className={styles.techStack}>
                                             {exp.technologies.map(tech => (
                                                 <span key={tech} className={styles.tech}>{tech}</span>
