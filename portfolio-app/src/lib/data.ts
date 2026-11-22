@@ -132,11 +132,24 @@ export const education = {
 };
 
 export const skills = {
-  techStack: ["React", "Next.js","Vue.js","Flutter", "Frappe Framework", "TailwindCSS", "PostgreSQL"],
-  dataScience: ["Jupyter", "Data Wrangling", "Data Visualization", "Power BI", "Apache Superset", "Data Preprocessing", "EDA", "Data Extraction", "ETL", "Pandas", "Sklearn"],
-  databases: ["SQL", "CRUD Operations", "Subqueries", "Stored Procedure", "User Defined Function", "Indexing", "Performance Testing", "Query Optimization"],
-  genAI: ["Langchain", "Llama 3", "Streamlit", "GrokAPI", "OpenAI API"],
-  programmingLanguages: ["Python", "JavaScript", "Dart"],
+  coreCompetencies: [
+    "Stakeholder & C-Suite Management",
+    "Client Requirement Discovery",
+    "International Market Rollouts",
+    "Pharmaceutical Trade & Medical Rep Operations",
+    "Health-Tech Product Strategy",
+    "Project & Delivery Leadership",
+    "Cross-Functional Team Leadership",
+    "Business Analysis & KPI Reporting",
+    "Research Operations & Analytics",
+    "Scope & Change Management",
+    "Client Negotiation",
+    "Compliance-Driven Workflow Design",
+  ],
+  productEngineering: ["React", "Frappe Framework", "TailwindCSS", "JavaScript", "Python", "Dart"],
+  dataDatabases: ["PostgreSQL", "MariaDB", "PL/pgSQL", "Triggers", "Views", "EXPLAIN ANALYZE", "Indexing Strategy", "Deadlock Analysis", "Schema Design", "ETL Pipelines", "JMeter"],
+  analyticsBI: ["Power BI", "Apache Superset", "Pandas", "scikit-learn", "Jupyter", "Exploratory Data Analysis"],
+  genAI: ["LangChain", "OpenAI API", "Groq API", "Llama 3", "RAG", "Embeddings", "Vector Search", "Text-to-SQL", "Prompt Engineering", "Structured Outputs", "Streamlit"],
 };
 
 export const certificates = [
@@ -151,89 +164,115 @@ export const certificates = [
   { name: "Tata Group Data Visualisation Job Simulation", issuer: "Tata", color: "#486aaf" },
 ];
 
-// Skill categories for constellation visualization
-export const skillCategories = [
+/** Bento card footprint in the Skills grid (columns x rows). */
+export type SkillCardSize = "2x2" | "1x2" | "2x1" | "1x1";
+
+// Skill categories for the Skills bento grid.
+// Order matters: with `grid-auto-flow: dense` these sizes tile a 3-column
+// grid (and the 2-column fallback) with no gaps.
+export const skillCategories: {
+  id: string;
+  name: string;
+  color: string;
+  shape: string;
+  size: SkillCardSize;
+  skills: { name: string; icon: string }[];
+}[] = [
   {
-    id: "frontend",
-    name: "Frontend",
+    id: "leadership",
+    name: "Leadership & Delivery",
     color: "#00d4ff",
     shape: "I",
+    size: "2x2",
     skills: [
-      { name: "React", icon: "SiReact" },
-      { name: "Next.js", icon: "SiNextdotjs" },
-      { name: "TailwindCSS", icon: "SiTailwindcss" },
-      { name: "JavaScript", icon: "SiJavascript" },
+      { name: "Stakeholder & C-Suite Management", icon: "FaUserTie" },
+      { name: "Client Requirement Discovery", icon: "FaSearch" },
+      { name: "Project & Delivery Leadership", icon: "FaTasks" },
+      { name: "Cross-Functional Team Leadership", icon: "FaUsers" },
+      { name: "Scope & Change Management", icon: "FaExchangeAlt" },
+      { name: "Client Negotiation", icon: "FaHandshake" },
     ],
   },
   {
-    id: "backend",
-    name: "Backend",
+    id: "domain",
+    name: "Health-Tech & Pharma",
     color: "#a855f7",
     shape: "O",
+    size: "1x2",
     skills: [
-      { name: "Python", icon: "SiPython" },
-      { name: "FastAPI", icon: "SiFastapi" },
-      { name: "Frappe", icon: "SiPython" },
+      { name: "Pharma Trade & Medical Rep Operations", icon: "FaPills" },
+      { name: "Health-Tech Product Strategy", icon: "FaHeartbeat" },
+      { name: "International Market Rollouts", icon: "FaGlobeAfrica" },
+      { name: "Research Operations & Analytics", icon: "FaFlask" },
+      { name: "Business Analysis & KPI Reporting", icon: "FaChartLine" },
+      { name: "Compliance-Driven Workflow Design", icon: "FaClipboardCheck" },
     ],
   },
   {
     id: "databases",
-    name: "Databases",
+    name: "Data & Databases",
     color: "#00ff88",
     shape: "T",
+    size: "1x2",
     skills: [
       { name: "PostgreSQL", icon: "SiPostgresql" },
       { name: "MariaDB", icon: "SiMariadb" },
-      { name: "MongoDB", icon: "SiMongodb" },
-      { name: "SQL", icon: "FaDatabase" },
+      { name: "PL/pgSQL", icon: "FaDatabase" },
+      { name: "Triggers & Views", icon: "FaLayerGroup" },
+      { name: "EXPLAIN ANALYZE", icon: "FaTachometerAlt" },
+      { name: "Indexing Strategy", icon: "FaSitemap" },
+      { name: "Deadlock Analysis", icon: "FaBug" },
+      { name: "Schema Design", icon: "FaProjectDiagram" },
+      { name: "ETL Pipelines", icon: "FaStream" },
+      { name: "JMeter", icon: "SiApachejmeter" },
     ],
   },
   {
-    id: "datascience",
-    name: "Data Science",
-    color: "#ff7b00",
+    id: "engineering",
+    name: "Product & Engineering",
+    color: "#3b82f6",
     shape: "S",
+    size: "1x1",
     skills: [
-      { name: "Pandas", icon: "SiPandas" },
-      { name: "NumPy", icon: "SiNumpy" },
-      { name: "Sklearn", icon: "SiScikitlearn" },
-      { name: "Jupyter", icon: "SiJupyter" },
-    ],
-  },
-  {
-    id: "genai",
-    name: "GenAI",
-    color: "#ff006e",
-    shape: "Z",
-    skills: [
-      { name: "OpenAI", icon: "SiOpenai" },
-      { name: "Langchain", icon: "FaLink" },
-      { name: "Llama", icon: "SiMeta" },
-      { name: "Streamlit", icon: "SiStreamlit" },
+      { name: "React", icon: "SiReact" },
+      { name: "Frappe", icon: "SiFrappe" },
+      { name: "TailwindCSS", icon: "SiTailwindcss" },
+      { name: "JavaScript", icon: "SiJavascript" },
+      { name: "Python", icon: "SiPython" },
+      { name: "Dart", icon: "SiDart" },
     ],
   },
   {
     id: "analytics",
-    name: "Analytics",
+    name: "Analytics & BI",
     color: "#ffd600",
     shape: "L",
+    size: "1x1",
     skills: [
       { name: "Power BI", icon: "FaChartBar" },
       { name: "Apache Superset", icon: "SiApache" },
-      { name: "Tableau", icon: "SiTableau" },
-      { name: "Excel", icon: "FaFileExcel" },
+      { name: "Pandas", icon: "SiPandas" },
+      { name: "scikit-learn", icon: "SiScikitlearn" },
+      { name: "Jupyter", icon: "SiJupyter" },
+      { name: "EDA", icon: "FaMicroscope" },
     ],
   },
   {
-    id: "devops",
-    name: "DevOps",
-    color: "#3b82f6",
-    shape: "J",
+    id: "genai",
+    name: "Generative AI",
+    color: "#ff006e",
+    shape: "Z",
+    size: "2x1",
     skills: [
-      { name: "Git", icon: "SiGit" },
-      { name: "Docker", icon: "SiDocker" },
-      { name: "Linux", icon: "SiLinux" },
-      { name: "AWS", icon: "FaAws" },
+      { name: "LangChain", icon: "SiLangchain" },
+      { name: "OpenAI API", icon: "SiOpenai" },
+      { name: "Groq API", icon: "FaBolt" },
+      { name: "Llama 3", icon: "SiMeta" },
+      { name: "RAG", icon: "FaLayerGroup" },
+      { name: "Embeddings & Vector Search", icon: "FaVectorSquare" },
+      { name: "Text-to-SQL", icon: "FaCode" },
+      { name: "Prompt Engineering", icon: "FaRobot" },
+      { name: "Streamlit", icon: "SiStreamlit" },
     ],
   },
 ];

@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import * as SiIcons from "react-icons/si";
 import * as FaIcons from "react-icons/fa";
 import { FaLink, FaTerminal } from "react-icons/fa";
-import { skillCategories } from "@/lib/data";
+import { skillCategories, type SkillCardSize } from "@/lib/data";
 import styles from "./Skills.module.css";
 
 // Robust icon resolver
@@ -15,13 +15,19 @@ const getIcon = (name: string) => {
 
 // Prominent icons for each category header
 const CATEGORY_ICONS: Record<string, React.ElementType> = {
-    frontend: SiIcons.SiReact,
-    backend: SiIcons.SiPython,
+    leadership: FaIcons.FaUserTie,
+    domain: FaIcons.FaPills,
     databases: SiIcons.SiPostgresql,
-    datascience: SiIcons.SiPandas,
-    genai: SiIcons.SiOpenai,
+    engineering: SiIcons.SiReact,
     analytics: FaIcons.FaChartBar,
-    devops: SiIcons.SiDocker,
+    genai: SiIcons.SiOpenai,
+};
+
+const SIZE_CLASS: Record<SkillCardSize, string> = {
+    "2x2": styles.item2x2,
+    "1x2": styles.item1x2,
+    "2x1": styles.item2x1,
+    "1x1": styles.item1x1,
 };
 
 export default function Skills() {
@@ -39,23 +45,17 @@ export default function Skills() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                 >
-                    <span className={styles.categoryBadge}>Technical Portfolio</span>
-                    <h2 className="section-title">The Technical Ecosystem</h2>
+                    <span className={styles.categoryBadge}>Skills &amp; Expertise</span>
+                    <h2 className="section-title">Leadership, Domain &amp; Technology</h2>
                     <p className="section-subtitle">
-                        A comprehensive and thoughtfully organized map of my professional domains and expertise.
+                        Client and delivery leadership in health-tech and pharmaceutical trade, backed by a hands-on technical foundation.
                     </p>
                 </motion.div>
 
                 <div className={styles.bentoGrid}>
                     {skillCategories.map((cat, i) => {
                         const CategoryIcon = CATEGORY_ICONS[cat.id] || FaTerminal;
-
-                        // Bento spans for a precise 3-column layout
-                        let gridClass = "";
-                        if (i === 0) gridClass = styles.item2x2;       // Frontend (Big)
-                        else if (i === 1) gridClass = styles.item1x2;  // Backend (Tall)
-                        else if (i === 6) gridClass = styles.item2x1;  // DevOps (Wide)
-                        else gridClass = styles.item1x1;               // Others (Databases, etc.)
+                        const gridClass = SIZE_CLASS[cat.size];
 
                         return (
                             <motion.div
@@ -77,7 +77,7 @@ export default function Skills() {
                                             <CategoryIcon size={22} />
                                         </div>
                                         <span className={styles.countBadge} style={{ color: cat.color, borderColor: `${cat.color}20` }}>
-                                            {cat.skills.length} Tools
+                                            {cat.skills.length} Skills
                                         </span>
                                     </div>
                                     <h3 className={styles.cardTitle}>{cat.name}</h3>
