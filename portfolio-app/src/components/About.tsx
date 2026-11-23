@@ -1,32 +1,32 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FaCode, FaDatabase, FaChartLine, FaRobot } from "react-icons/fa";
+import { FaHandshake, FaPills, FaGlobeAfrica, FaCode } from "react-icons/fa";
 import styles from "./About.module.css";
 
 const highlights = [
     {
-        icon: <FaCode />,
-        title: "Full Stack Development",
-        description: "Building scalable web applications with React, Frappe, and modern frameworks",
+        icon: <FaHandshake />,
+        title: "Client & C-Suite Leadership",
+        description: "Primary point of contact for client CEOs, turning business objectives into clear, prioritised specifications",
         color: "#00d4ff",
     },
     {
-        icon: <FaDatabase />,
-        title: "Database Engineering",
-        description: "Designing and optimizing PostgreSQL databases, stored procedures, and data architecture",
+        icon: <FaPills />,
+        title: "Health-Tech & Pharma Trade",
+        description: "Medical-rep, distribution and trade workflows, pharmaceutical R&D operations and diagnostics",
         color: "#a855f7",
     },
     {
-        icon: <FaChartLine />,
-        title: "Data Analytics",
-        description: "Creating insightful dashboards with Power BI, Apache Superset, and data visualization",
+        icon: <FaGlobeAfrica />,
+        title: "International Rollouts",
+        description: "Adapting platforms to local practices across markets in India, Africa and Europe",
         color: "#00ff88",
     },
     {
-        icon: <FaRobot />,
-        title: "GenAI Integration",
-        description: "Implementing LLM solutions with Langchain, OpenAI API, and Llama models",
+        icon: <FaCode />,
+        title: "Technical Foundation",
+        description: "Full-stack, data engineering and GenAI experience that keeps every commitment realistic",
         color: "#ff006e",
     },
 ];
@@ -44,7 +44,7 @@ export default function About() {
                 >
                     <h2 className="section-title">About Me</h2>
                     <p className="section-subtitle">
-                        Passionate about transforming complex data into actionable insights and building elegant solutions
+                        Bridging what a client&apos;s business needs with what the team delivers
                     </p>
                 </motion.div>
 
@@ -58,21 +58,24 @@ export default function About() {
                     >
                         <div className={styles.bioCard}>
                             <p>
-                                I&apos;m a <strong>Data Engineer and Full Stack Developer</strong> with a passion for building
-                                scalable solutions that bridge the gap between complex data systems and intuitive user experiences.
+                                I&apos;m a <strong>Business &amp; Project Lead</strong> in health-tech and pharmaceutical trade,
+                                with 3+ years helping pharma companies, diagnostics networks and healthcare providers across
+                                India, Africa and Europe bring their operations onto digital platforms.
                             </p>
                             <p>
-                                Currently working at <strong>BytePanda Technologies</strong> as a Software Development Engineer,
-                                where I lead the development of pharmaceutical research platforms using Frappe and React.
+                                At <strong>BytePanda Technologies</strong> I lead the <strong>Democratic Republic of Congo
+                                engagement for MRX Neo</strong>, a medical-rep and pharmaceutical trade management platform live
+                                in multiple African and European markets, working directly with client CEOs and senior leadership.
                             </p>
                             <p>
-                                My expertise spans across database architecture, performance optimization, and creating
-                                data-driven applications. I&apos;ve delivered <strong>38+ change requests</strong> in a single quarter
-                                and achieved a <strong>5.81% reduction</strong> in production costs through ML-powered solutions.
+                                Client CEOs trust me to understand what their business truly needs and to see it delivered:
+                                from leading the Bliss GVS Pharma research platform end to end, to shipping <strong>38 change
+                                requests in a single quarter</strong> for Pathkind Labs and cutting key procedures from
+                                <strong> 25–30 seconds to under 2 seconds</strong>.
                             </p>
                             <p>
-                                I thrive on solving challenging problems and continuously expanding my knowledge in
-                                emerging technologies like Generative AI and modern web frameworks.
+                                My grounding in pharma trade, R&amp;D and diagnostics, together with a full-stack and data
+                                engineering foundation, keeps every commitment I make realistic.
                             </p>
                         </div>
                     </motion.div>
