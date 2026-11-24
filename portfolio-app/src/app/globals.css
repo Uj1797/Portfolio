@@ -18,6 +18,30 @@
   --window-border: 1px solid rgba(0, 0, 0, 0.5);
   --window-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.3) inset;
 
+  /* Portfolio section theme (content rendered inside Explorer windows) */
+  --bg-primary: #111111;
+  --bg-secondary: #161a20;
+  --bg-tertiary: #1c2128;
+  --bg-card: rgba(255, 255, 255, 0.03);
+  --bg-glass: rgba(255, 255, 255, 0.03);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --border-active: rgba(96, 205, 255, 0.45);
+  --shadow-card: 0 10px 30px rgba(0, 0, 0, 0.35);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #a3b1c6;
+  --text-muted: #6b7a90;
+
+  --accent-primary: #4aa3ff;
+  --accent-secondary: #60cdff;
+  --accent-cyan: #00d4ff;
+  --accent-lime: #00ff88;
+  --accent-magenta: #ff006e;
+  --accent-purple: #a855f7;
+  --accent-yellow: #ffd600;
+
+  --section-padding: 5rem;
+
   /* Common */
   --font-ui: 'Segoe UI', 'Tahoma', sans-serif;
   --z-desktop: 1;
