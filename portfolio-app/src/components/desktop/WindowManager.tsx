@@ -29,6 +29,29 @@ interface WindowContextType {
 
 const WindowContext = createContext<WindowContextType | undefined>(undefined);
 
+const TASKBAR_HEIGHT = 40;
+/** Leaves the desktop icon column visible to the left of new windows. */
+const ICON_COLUMN = 100;
+
+/**
+ * Size and place a new window so it fits the current viewport, cascading
+ * each additional window a little further down and to the right.
+ */
+function initialGeometry(openCount: number) {
+    const vw = typeof window === 'undefined' ? 1280 : window.innerWidth;
+    const vh = (typeof window === 'undefined' ? 800 : window.innerHeight) - TASKBAR_HEIGHT;
+    const width = Math.max(320, Math.min(1000, vw - ICON_COLUMN - 60));
+    const height = Math.max(300, Math.min(720, vh - 60));
+    const offset = (openCount % 6) * 24;
+    return {
+        size: { width, height },
+        position: {
+            x: Math.max(0, Math.min(ICON_COLUMN + offset, vw - width)),
+            y: Math.max(0, Math.min(24 + offset, vh - height)),
+        },
+    };
+}
+
 export function WindowProvider({ children }: { children: ReactNode }) {
     const [windows, setWindows] = useState<WindowState[]>([]);
     const [activeWindowId, setActiveWindowId] = useState<string | null>(null);
@@ -54,6 +77,7 @@ export function WindowProvider({ children }: { children: ReactNode }) {
                 focusWindow(id);
                 return prev.map(w => w.id === id ? { ...w, isOpen: true, isMinimized: false } : w);
             }
+            const geometry = initialGeometry(prev.length);
             const newWindow: WindowState = {
                 id,
                 title,
@@ -63,8 +87,8 @@ export function WindowProvider({ children }: { children: ReactNode }) {
                 isMinimized: false,
                 isMaximized: false,
                 zIndex: highestZIndex + 1,
-                defaultSize: { width: 800, height: 600 },
-                defaultPosition: { x: 100 + (prev.length * 20), y: 50 + (prev.length * 20) } // Cascade effect
+                defaultSize: geometry.size,
+                defaultPosition: geometry.position,
             };
             setHighestZIndex(prevZ => prevZ + 1);
             setActiveWindowId(id);

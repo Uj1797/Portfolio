@@ -9,15 +9,18 @@ export default function Taskbar() {
     const [currentTime, setCurrentTime] = useState(new Date());
 
     useEffect(() => {
-        // Determine start time to sync with seconds
-        const now = new Date();
-        const delay = 1000 - now.getMilliseconds();
+        // Align ticks to the start of each second. The interval is created
+        // inside the timeout, so both handles must be cleared on unmount.
+        let timer: ReturnType<typeof setInterval> | undefined;
+        const delay = 1000 - new Date().getMilliseconds();
         const timeout = setTimeout(() => {
             setCurrentTime(new Date());
-            const timer = setInterval(() => setCurrentTime(new Date()), 1000);
-            return () => clearInterval(timer);
+            timer = setInterval(() => setCurrentTime(new Date()), 1000);
         }, delay);
-        return () => clearTimeout(timeout);
+        return () => {
+            clearTimeout(timeout);
+            if (timer) clearInterval(timer);
+        };
     }, []);
 
     return (
