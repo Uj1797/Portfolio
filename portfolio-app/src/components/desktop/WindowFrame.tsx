@@ -1,6 +1,7 @@
-import React, { useRef, useState, useEffect } from 'react';
+import React from 'react';
 import { useWindow } from './WindowManager';
 import { motion, useDragControls } from 'framer-motion';
+import { useIsPhone } from '@/lib/useMediaQuery';
 import styles from './WindowFrame.module.css';
 
 interface WindowFrameProps {
@@ -30,19 +31,23 @@ export default function WindowFrame({
 }: WindowFrameProps) {
     const { closeWindow, minimizeWindow, maximizeWindow, focusWindow } = useWindow();
     const dragControls = useDragControls();
+    // Phone screens are too small for floating windows: every window fills
+    // the screen above the taskbar, and the taskbar switches between them.
+    const isPhone = useIsPhone();
+    const fillScreen = isMaximized || isPhone;
 
     if (isMinimized) return null;
 
     return (
         <motion.div
-            className={`${styles.window} ${isActive ? styles.active : ''} ${isMaximized ? styles.maximized : ''}`}
+            className={`${styles.window} ${isActive ? styles.active : ''} ${fillScreen ? styles.maximized : ''}`}
             style={{ zIndex }}
-            initial={isMaximized ? false : { x: initialPosition.x, y: initialPosition.y, width: initialSize.width, height: initialSize.height }}
-            animate={isMaximized
-                ? { x: 0, y: 0, width: '100vw', height: 'calc(100vh - 40px)' }
+            initial={fillScreen ? false : { x: initialPosition.x, y: initialPosition.y, width: initialSize.width, height: initialSize.height }}
+            animate={fillScreen
+                ? { x: 0, y: 0, width: '100vw', height: 'calc(100dvh - 40px)' }
                 : { width: initialSize.width, height: initialSize.height, x: initialPosition.x, y: initialPosition.y }
             }
-            drag={!isMaximized}
+            drag={!fillScreen}
             dragMomentum={false}
             dragListener={false}
             dragControls={dragControls}
@@ -52,14 +57,34 @@ export default function WindowFrame({
                 className={styles.titleBar}
                 onPointerDown={(e) => {
                     focusWindow(id);
-                    dragControls.start(e);
+                    if (!fillScreen) dragControls.start(e);
                 }}
             >
                 <div className={styles.titleText}>{title}</div>
                 <div className={styles.controls}>
-                    <button onClick={(e) => { e.stopPropagation(); minimizeWindow(id); }} className={styles.minimize}>–</button>
-                    <button onClick={(e) => { e.stopPropagation(); maximizeWindow(id); }} className={styles.maximize}>□</button>
-                    <button onClick={(e) => { e.stopPropagation(); closeWindow(id); }} className={styles.close}>✕</button>
+                    <button
+                        type="button"
+                        aria-label={`Minimize ${title}`}
+                        onPointerDown={(e) => e.stopPropagation()}
+                        onClick={(e) => { e.stopPropagation(); minimizeWindow(id); }}
+                        className={styles.minimize}
+                    >–</button>
+                    {!isPhone && (
+                        <button
+                            type="button"
+                            aria-label={isMaximized ? `Restore ${title}` : `Maximize ${title}`}
+                            onPointerDown={(e) => e.stopPropagation()}
+                            onClick={(e) => { e.stopPropagation(); maximizeWindow(id); }}
+                            className={styles.maximize}
+                        >□</button>
+                    )}
+                    <button
+                        type="button"
+                        aria-label={`Close ${title}`}
+                        onPointerDown={(e) => e.stopPropagation()}
+                        onClick={(e) => { e.stopPropagation(); closeWindow(id); }}
+                        className={styles.close}
+                    >✕</button>
                 </div>
             </div>
             <div className={styles.content}>

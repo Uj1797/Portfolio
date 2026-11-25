@@ -104,6 +104,36 @@
     /* Aero margin */
 }
 
+/* Phones: windows always fill the screen, so give the title bar and its
+   buttons finger-sized targets and drop the Aero margin around the content. */
+@media (max-width: 768px) {
+    .titleBar {
+        height: 40px;
+        padding: 0 6px 0 12px;
+    }
+
+    .titleText {
+        font-size: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .controls {
+        gap: 6px;
+    }
+
+    .controls button {
+        width: 40px;
+        height: 30px;
+        font-size: 15px;
+    }
+
+    .content {
+        border-width: 0;
+    }
+}
+
 /* Add a gloss overlay to the title bar */
 .window::before {
     content: '';
