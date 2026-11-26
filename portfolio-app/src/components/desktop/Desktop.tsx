@@ -8,12 +8,15 @@ import iconStyles from './DesktopIcon.module.css';
 import WindowFrame from './WindowFrame';
 import { XpIconFilterDefs } from './XpIcons';
 import { useWindow } from './WindowManager';
+import { useIsPhone, useMediaQuery } from '@/lib/useMediaQuery';
 
 import { APPS } from '../../constants';
 
 export default function Desktop() {
     const { windows, openWindow, activeWindowId } = useWindow();
     const [selectedIcon, setSelectedIcon] = useState<string | null>(null);
+    const isPhone = useIsPhone();
+    const isTouchOnly = useMediaQuery('(hover: none)');
 
     useEffect(() => {
         // Open Welcome Center on load if no windows open
@@ -56,6 +59,7 @@ export default function Desktop() {
                         selected={selectedIcon === app.id}
                         onSelect={() => setSelectedIcon(app.id)}
                         onDoubleClick={() => openWindow(app.id, app.title, app.component, app.icon)}
+                        openOnClick={isPhone || isTouchOnly}
                     />
                 ))}
             </div>

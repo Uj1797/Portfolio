@@ -89,3 +89,27 @@
     line-clamp: none;
     overflow: visible;
 }
+
+
+/* Phones: a centred launcher grid that flows in rows, with larger labels. */
+@media (max-width: 768px) {
+    .desktopGrid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        justify-items: center;
+        align-content: start;
+        row-gap: 18px;
+        height: auto;
+        padding-top: 12px;
+    }
+
+    .iconContainer {
+        width: 84px;
+    }
+
+    .iconTitle {
+        font-size: 12px;
+        line-height: 14px;
+        max-width: 82px;
+    }
+}
