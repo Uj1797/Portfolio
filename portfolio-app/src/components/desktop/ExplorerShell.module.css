@@ -1,4 +1,6 @@
 .explorer {
+    /* Lets the shell adapt to the window's width, not the viewport's */
+    container: explorer / inline-size;
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -57,6 +59,9 @@
 
 .breadcrumb {
     color: #ccc;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .searchBar {
@@ -252,4 +257,88 @@
     width: 16px;
     height: 16px;
     flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------------ *
+ * Places bar — a scrollable row of section tabs that stands in for the
+ * navigation pane in narrow windows (and every window on a phone).
+ * ------------------------------------------------------------------ */
+.placesBar {
+    display: none;
+}
+
+.place {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px 0 8px;
+    border-radius: 17px;
+    border: 1px solid #3a3a3a;
+    background: #262626;
+    color: #ddd;
+    font: inherit;
+    font-size: 13px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.place:focus-visible {
+    outline: 2px solid #60cdff;
+    outline-offset: 1px;
+}
+
+.placeActive {
+    background: rgba(96, 205, 255, 0.15);
+    border-color: #60cdff;
+    color: #fff;
+}
+
+.placeIcon {
+    display: flex;
+    width: 18px;
+    height: 18px;
+}
+
+.placeIcon > * {
+    width: 18px;
+    height: 18px;
+}
+
+@container explorer (max-width: 640px) {
+    .sidebar,
+    .splitter,
+    .searchBar,
+    .navButtons {
+        display: none;
+    }
+
+    .toolbar {
+        height: 40px;
+    }
+
+    .addressBar {
+        min-width: 0;
+    }
+
+    .placesBar {
+        display: flex;
+        flex-shrink: 0;
+        gap: 6px;
+        padding: 8px 10px;
+        overflow-x: auto;
+        background: #1a1a1a;
+        border-bottom: 1px solid #333;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .placesBar::-webkit-scrollbar {
+        display: none;
+    }
+
+    .contentBody {
+        padding: 12px;
+    }
 }

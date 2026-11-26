@@ -4,6 +4,7 @@ import { FaFolder, FaHome, FaClock, FaStar, FaDesktop, FaNetworkWired, FaDownloa
 import { useWindow } from './WindowManager';
 import { APPS } from '../../constants';
 import { XpMyComputer } from './XpIcons';
+import { useIsPhone } from '@/lib/useMediaQuery';
 
 interface ExplorerShellProps {
     title: string;
@@ -112,10 +113,12 @@ function NavItem({
 }
 
 export default function ExplorerShell({ title, children }: ExplorerShellProps) {
-    const { openWindow } = useWindow();
+    const { openWindow, closeWindow } = useWindow();
+    const isPhone = useIsPhone();
     const [expanded, setExpanded] = useState<Record<string, boolean>>({});
     const [paneWidth, setPaneWidth] = useState(200);
     const shellRef = useRef<HTMLDivElement>(null);
+    const activePlaceRef = useRef<HTMLButtonElement>(null);
     const draggingRef = useRef(false);
 
     const openApp = useCallback((appId: string) => {
@@ -173,6 +176,18 @@ export default function ExplorerShell({ title, children }: ExplorerShellProps) {
         [title]
     );
 
+    // Keep the current section's tab in view when the places bar overflows.
+    useEffect(() => {
+        activePlaceRef.current?.scrollIntoView({ block: 'nearest', inline: 'center' });
+    }, [selectedId]);
+
+    /** Places bar: on phones, switch sections in place rather than stacking full screen windows. */
+    const goToPlace = (appId: string) => {
+        if (appId === selectedId) return;
+        if (isPhone && selectedId) closeWindow(selectedId);
+        openApp(appId);
+    };
+
     const handleToggle = (id: string) =>
         setExpanded((prev) => ({ ...prev, [id]: prev[id] === false }));
 
@@ -215,6 +230,25 @@ export default function ExplorerShell({ title, children }: ExplorerShellProps) {
                     <input type="text" placeholder={`Search ${title}`} />
                 </div>
             </div>
+            {/* Replaces the navigation pane when the window is too narrow for it */}
+            <nav className={styles.placesBar} aria-label="Sections">
+                {APPS.map((app) => {
+                    const isCurrent = app.id === selectedId;
+                    return (
+                        <button
+                            key={app.id}
+                            ref={isCurrent ? activePlaceRef : undefined}
+                            type="button"
+                            className={`${styles.place} ${isCurrent ? styles.placeActive : ''}`}
+                            aria-current={isCurrent ? 'page' : undefined}
+                            onClick={() => goToPlace(app.id)}
+                        >
+                            <span className={styles.placeIcon}>{app.icon}</span>
+                            {app.title}
+                        </button>
+                    );
+                })}
+            </nav>
             <div className={styles.mainArea} ref={shellRef}>
                 <aside className={styles.sidebar} style={{ width: paneWidth }}>
                     <ul role="tree" aria-label="Navigation pane" className={styles.navTree}>
