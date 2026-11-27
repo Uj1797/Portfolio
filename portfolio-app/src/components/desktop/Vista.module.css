@@ -3,6 +3,9 @@
     inset: 0;
     width: 100vw;
     height: 100vh;
+    /* Mobile browsers' collapsing toolbars make 100vh taller than the
+       visible area, which pushed the taskbar off screen. */
+    height: 100dvh;
     overflow: hidden;
     user-select: none;
 }

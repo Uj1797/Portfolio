@@ -169,3 +169,30 @@
     height: 20px;
     filter: drop-shadow(1px 1px 1.5px rgba(0, 0, 0, 0.4));
 }
+
+
+/* Phones: a full-width sheet above the taskbar, panes stacked vertically. */
+@media (max-width: 768px) {
+    .startMenu {
+        width: 100vw;
+        height: auto;
+        max-height: calc(100dvh - 40px);
+        flex-direction: column;
+        overflow-y: auto;
+        border-radius: 12px 12px 0 0;
+    }
+
+    .leftPane,
+    .rightPane {
+        flex: none;
+    }
+
+    .programsList li,
+    .rightPane li {
+        min-height: 44px;
+    }
+
+    .searchBox {
+        display: none;
+    }
+}

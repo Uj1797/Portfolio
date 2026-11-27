@@ -131,3 +131,50 @@
     font-weight: 500;
     text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
 }
+
+/* Phones: icon-only task buttons that scroll sideways, and a slimmer tray. */
+@media (max-width: 768px) {
+    .startBtn {
+        margin: -8px 6px 0 4px;
+    }
+
+    .tasks {
+        padding: 0 4px;
+        overflow-x: auto;
+        scrollbar-width: none;
+    }
+
+    .tasks::-webkit-scrollbar {
+        display: none;
+    }
+
+    .taskBtn {
+        flex-shrink: 0;
+        width: 44px;
+        min-width: 44px;
+        height: 32px;
+        padding: 0;
+        justify-content: center;
+    }
+
+    .taskIcon {
+        margin-right: 0;
+    }
+
+    .taskIcon > * {
+        width: 20px;
+        height: 20px;
+    }
+
+    .taskTitle {
+        display: none;
+    }
+
+    .tray {
+        padding: 0 10px;
+    }
+
+    .taskbar {
+        padding-right: 0;
+    }
+}

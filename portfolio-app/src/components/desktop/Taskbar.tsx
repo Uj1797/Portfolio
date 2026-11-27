@@ -28,6 +28,9 @@ export default function Taskbar() {
             {isStartMenuOpen && <StartMenu />}
             <div className={styles.taskbar}>
                 <button
+                    type="button"
+                    aria-label="Start"
+                    aria-expanded={isStartMenuOpen}
                     className={`${styles.startBtn} ${isStartMenuOpen ? styles.startBtnActive : ''}`}
                     onClick={toggleStartMenu}
                 >
@@ -38,6 +41,9 @@ export default function Taskbar() {
                     {windows.map(win => (
                         <button
                             key={win.id}
+                            type="button"
+                            title={win.title}
+                            aria-label={win.title}
                             className={`${styles.taskBtn} ${activeWindowId === win.id && !win.isMinimized ? styles.activeTask : ''}`}
                             onClick={() => {
                                 if (activeWindowId === win.id && !win.isMinimized) {
