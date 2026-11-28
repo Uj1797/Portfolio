@@ -59,9 +59,12 @@ export default function WindowFrame({
                     focusWindow(id);
                     if (!fillScreen) dragControls.start(e);
                 }}
+                onDoubleClick={() => {
+                    if (!isPhone) maximizeWindow(id);
+                }}
             >
                 <div className={styles.titleText}>{title}</div>
-                <div className={styles.controls}>
+                <div className={styles.controls} onDoubleClick={(e) => e.stopPropagation()}>
                     <button
                         type="button"
                         aria-label={`Minimize ${title}`}

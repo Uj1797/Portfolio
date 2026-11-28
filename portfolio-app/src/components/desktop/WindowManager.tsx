@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 
 export interface WindowState {
     id: string;
@@ -24,12 +24,23 @@ interface WindowContextType {
     maximizeWindow: (id: string) => void;
     focusWindow: (id: string) => void;
     toggleStartMenu: () => void;
+    closeStartMenu: () => void;
     isStartMenuOpen: boolean;
 }
 
 const WindowContext = createContext<WindowContextType | undefined>(undefined);
 
 const TASKBAR_HEIGHT = 40;
+
+/** The window that should take focus once `excludeId` closes or minimizes. */
+function topmostVisible(list: WindowState[], excludeId: string): string | null {
+    let top: WindowState | null = null;
+    for (const w of list) {
+        if (w.id === excludeId || w.isMinimized) continue;
+        if (!top || w.zIndex > top.zIndex) top = w;
+    }
+    return top?.id ?? null;
+}
 /** Leaves the desktop icon column visible to the left of new windows. */
 const ICON_COLUMN = 100;
 
@@ -99,14 +110,14 @@ export function WindowProvider({ children }: { children: ReactNode }) {
     const closeWindow = (id: string) => {
         setWindows(prev => prev.filter(w => w.id !== id));
         if (activeWindowId === id) {
-            setActiveWindowId(null);
+            setActiveWindowId(topmostVisible(windows, id));
         }
     };
 
     const minimizeWindow = (id: string) => {
         setWindows(prev => prev.map(w => w.id === id ? { ...w, isMinimized: true } : w));
         if (activeWindowId === id) {
-            setActiveWindowId(null);
+            setActiveWindowId(topmostVisible(windows, id));
         }
     };
 
@@ -119,6 +130,18 @@ export function WindowProvider({ children }: { children: ReactNode }) {
         setIsStartMenuOpen(prev => !prev);
     };
 
+    const closeStartMenu = () => setIsStartMenuOpen(false);
+
+    // Escape dismisses the start menu, as it does on the real shell.
+    useEffect(() => {
+        if (!isStartMenuOpen) return;
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setIsStartMenuOpen(false);
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [isStartMenuOpen]);
+
     return (
         <WindowContext.Provider value={{
             windows,
@@ -129,6 +152,7 @@ export function WindowProvider({ children }: { children: ReactNode }) {
             maximizeWindow,
             focusWindow,
             toggleStartMenu,
+            closeStartMenu,
             isStartMenuOpen
         }}>
             {children}

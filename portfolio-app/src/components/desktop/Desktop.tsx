@@ -13,7 +13,7 @@ import { useIsPhone, useMediaQuery } from '@/lib/useMediaQuery';
 import { APPS } from '../../constants';
 
 export default function Desktop() {
-    const { windows, openWindow, activeWindowId } = useWindow();
+    const { windows, openWindow, activeWindowId, closeStartMenu } = useWindow();
     const [selectedIcon, setSelectedIcon] = useState<string | null>(null);
     const isPhone = useIsPhone();
     const isTouchOnly = useMediaQuery('(hover: none)');
@@ -40,7 +40,12 @@ export default function Desktop() {
     }, [openWindow]);
 
     return (
-        <VistaLayout onBackgroundClick={() => setSelectedIcon(null)}>
+        <VistaLayout
+            onBackgroundClick={() => {
+                setSelectedIcon(null);
+                closeStartMenu();
+            }}
+        >
             {/* Shared SVG filter used for the XP icon selection tint */}
             <XpIconFilterDefs />
 
@@ -48,7 +53,10 @@ export default function Desktop() {
             <div
                 className={iconStyles.desktopGrid}
                 onMouseDown={(e) => {
-                    if (e.target === e.currentTarget) setSelectedIcon(null);
+                    if (e.target === e.currentTarget) {
+                        setSelectedIcon(null);
+                        closeStartMenu();
+                    }
                 }}
             >
                 {APPS.map(app => (
