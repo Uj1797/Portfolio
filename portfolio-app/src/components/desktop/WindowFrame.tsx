@@ -40,7 +40,9 @@ export default function WindowFrame({
 
     return (
         <motion.div
-            className={`${styles.window} ${isActive ? styles.active : ''} ${fillScreen ? styles.maximized : ''}`}
+            // On phones only the active window is shown, so the translucent
+            // title bars of full-screen windows beneath it don't bleed through.
+            className={`${styles.window} ${isActive ? styles.active : ''} ${fillScreen ? styles.maximized : ''} ${isPhone && !isActive ? styles.phoneHidden : ''}`}
             style={{ zIndex }}
             initial={fillScreen ? false : { x: initialPosition.x, y: initialPosition.y, width: initialSize.width, height: initialSize.height }}
             animate={fillScreen

@@ -132,6 +132,10 @@
     .content {
         border-width: 0;
     }
+
+    .phoneHidden {
+        display: none;
+    }
 }
 
 /* Add a gloss overlay to the title bar */
