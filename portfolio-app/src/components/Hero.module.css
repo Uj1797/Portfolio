@@ -1,5 +1,7 @@
 .hero {
-    min-height: 100vh;
+    /* Fill the window it is shown in rather than the whole viewport */
+    min-height: 100%;
+    padding: 3rem 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -42,7 +44,7 @@
 }
 
 .name {
-    font-size: clamp(3.5rem, 12vw, 7rem);
+    font-size: clamp(2.75rem, 12cqi, 7rem);
     font-weight: 800;
     letter-spacing: -0.04em;
     margin-bottom: 1rem;
@@ -53,7 +55,7 @@
 }
 
 .title {
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-size: clamp(1.25rem, 4.5cqi, 2.5rem);
     font-weight: 600;
     color: #3182CE;
     margin-bottom: 1.5rem;
@@ -61,7 +63,7 @@
 }
 
 .tagline {
-    font-size: 1.25rem;
+    font-size: clamp(1rem, 2.6cqi, 1.25rem);
     color: #94a3b8;
     max-width: 600px;
     margin: 0 auto 3rem;
@@ -75,7 +77,14 @@
     margin-bottom: 4rem;
 }
 
+.primaryBtn,
+.secondaryBtn {
+    font-family: inherit;
+    cursor: pointer;
+}
+
 .primaryBtn {
+    border: none;
     background: #fff;
     color: #02040a;
     padding: 1rem 2.5rem;
@@ -112,9 +121,17 @@
     font-size: 1.5rem;
 }
 
-@media (max-width: 768px) {
+/* Sized against the window (see .contentBody in ExplorerShell), so narrow
+   desktop windows stack the buttons just like phones do. */
+@container (max-width: 560px) {
     .actions {
         flex-direction: column;
-        padding: 0 2rem;
+        padding: 0 1rem;
+        gap: 0.75rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .scrollIndicator {
+        display: none;
     }
 }

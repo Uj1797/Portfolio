@@ -230,6 +230,8 @@
 }
 
 .contentBody {
+    /* Section content sizes its type against the window, not the viewport */
+    container-type: inline-size;
     flex: 1;
     padding: 20px;
     overflow-y: auto;

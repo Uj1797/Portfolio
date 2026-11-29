@@ -5,6 +5,10 @@ import { FaLinkedin, FaGithub, FaChevronDown } from "react-icons/fa";
 import { personalInfo } from "@/lib/data";
 import styles from "./Hero.module.css";
 
+/** Open another portfolio window; Desktop resolves the id against APPS. */
+const launch = (id: string) =>
+    window.dispatchEvent(new CustomEvent('launch-app', { detail: { id } }));
+
 export default function Hero() {
     return (
         <section className={styles.hero}>
@@ -31,22 +35,24 @@ export default function Hero() {
                     </p>
 
                     <div className={styles.actions}>
-                        <motion.a
-                            href="#experience"
+                        <motion.button
+                            type="button"
                             className={styles.primaryBtn}
+                            onClick={() => launch("experience")}
                             whileHover={{ scale: 1.05 }}
                             whileTap={{ scale: 0.95 }}
                         >
                             Explore Experience
-                        </motion.a>
-                        <motion.a
-                            href="#contact"
+                        </motion.button>
+                        <motion.button
+                            type="button"
                             className={styles.secondaryBtn}
+                            onClick={() => launch("contact")}
                             whileHover={{ scale: 1.05, background: "rgba(255,255,255,0.05)" }}
                             whileTap={{ scale: 0.95 }}
                         >
                             Get in Touch
-                        </motion.a>
+                        </motion.button>
                     </div>
 
                     <div className={styles.socials}>
@@ -54,6 +60,7 @@ export default function Hero() {
                             href={personalInfo.github}
                             target="_blank"
                             rel="noreferrer"
+                            aria-label="GitHub"
                             whileHover={{ y: -3, color: "#fff" }}
                         >
                             <FaGithub size={24} />
@@ -62,6 +69,7 @@ export default function Hero() {
                             href={personalInfo.linkedin}
                             target="_blank"
                             rel="noreferrer"
+                            aria-label="LinkedIn"
                             whileHover={{ y: -3, color: "#fff" }}
                         >
                             <FaLinkedin size={24} />
